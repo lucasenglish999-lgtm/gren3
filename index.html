@@ -45,7 +45,14 @@ button {
 }
 h2,h3 {
   margin-bottom: 15px;
-  font-weight: 500;
+  font-weight:500;
+}
+.flex-row {
+  display:flex;
+  flex-wrap:wrap;
+  gap:20px;
+  justify-content:center;
+  align-items:flex-start;
 }
 #videosEducativos iframe {
   width:300px;
@@ -54,15 +61,10 @@ h2,h3 {
   border-radius:8px;
   border:0;
 }
-.flex-row {
-  display:flex;
-  flex-wrap:wrap;
-  gap:20px;
-  justify-content: center;
-}
 @media(max-width:800px){
   .flex-row { flex-direction: column; align-items:center; }
   input { width:80%; }
+  #grafico { max-width:100% !important; }
 }
 </style>
 </head>
@@ -113,10 +115,15 @@ h2,h3 {
   <section id="dashboardSecao" style="display:none;">
     <h2 id="tituloDashboard">Dashboard</h2>
     <div class="flex-row">
-      <canvas id="grafico" style="max-width:600px;"></canvas>
+
+      <!-- Gráfico Pizza -->
+      <canvas id="grafico" style="width:250px; height:250px;"></canvas>
+
+      <!-- Resultados e Dicas -->
       <div>
         <h3 id="tituloDicas">Dicas de Conscientização</h3>
         <ul id="listaDicas"></ul>
+
         <h3>Vídeos Educativos</h3>
         <div id="videosEducativos">
           <iframe src="https://www.youtube.com/embed/1OC1-UHjxkA" title="Como economizar energia" allowfullscreen></iframe>
@@ -124,6 +131,7 @@ h2,h3 {
           <iframe src="https://www.youtube.com/embed/OdPVV0e2vM8" title="Reciclagem e sustentabilidade" allowfullscreen></iframe>
         </div>
       </div>
+
     </div>
   </section>
 
@@ -132,35 +140,12 @@ h2,h3 {
 <script>
 // Textos para internacionalização
 const textos = {
-  pt:{
-    login:"Login / Cadastro",
-    email:"Seu e-mail",
-    senha:"Senha",
-    cadastrar:"Cadastrar",
-    entrar:"Entrar",
-    pagar:"Pagar R$0,01",
-    diagnostico:"Formulário de Diagnóstico",
-    dicas:"Dicas de Conscientização",
-    dashboard:"Dashboard"
-  },
-  en:{
-    login:"Login / Sign Up",
-    email:"Your email",
-    senha:"Password",
-    cadastrar:"Sign Up",
-    entrar:"Login",
-    pagar:"Pay $0.01",
-    diagnostico:"Diagnostic Form",
-    dicas:"Awareness Tips",
-    dashboard:"Dashboard"
-  }
+  pt:{ login:"Login / Cadastro", email:"Seu e-mail", senha:"Senha", cadastrar:"Cadastrar", entrar:"Entrar", pagar:"Pagar R$0,01", diagnostico:"Formulário de Diagnóstico", dicas:"Dicas de Conscientização", dashboard:"Dashboard" },
+  en:{ login:"Login / Sign Up", email:"Your email", senha:"Password", cadastrar:"Sign Up", entrar:"Login", pagar:"Pay $0.01", diagnostico:"Diagnostic Form", dicas:"Awareness Tips", dashboard:"Dashboard" }
 };
 
 // Dicas de conscientização
-const dicas = {
-  pt:["Reduza consumo de energia","Economize água","Recicle resíduos"],
-  en:["Reduce energy consumption","Save water","Recycle waste"]
-};
+const dicas = { pt:["Reduza consumo de energia","Economize água","Recicle resíduos"], en:["Reduce energy consumption","Save water","Recycle waste"] };
 
 function mudarIdioma(){
   const lang = document.getElementById("idioma").value;
@@ -181,27 +166,11 @@ function mudarIdioma(){
 }
 
 // Login simulado
-function cadastrar(){
-  const email = document.getElementById("email").value;
-  const senha = document.getElementById("senha").value;
-  if(!email || !senha){ alert("Preencha todos os campos!"); return; }
-  alert("Cadastro feito! Confirme seu e-mail (simulado).");
-}
-function login(){
-  const email = document.getElementById("email").value;
-  const senha = document.getElementById("senha").value;
-  if(!email || !senha){ alert("Preencha todos os campos!"); return; }
-  alert("Login realizado!");
-  document.getElementById("loginSecao").style.display="none";
-  document.getElementById("pagamentoSecao").style.display="block";
-}
+function cadastrar(){ const email = document.getElementById("email").value; const senha = document.getElementById("senha").value; if(!email || !senha){ alert("Preencha todos os campos!"); return; } alert("Cadastro feito! Confirme seu e-mail (simulado)."); }
+function login(){ const email = document.getElementById("email").value; const senha = document.getElementById("senha").value; if(!email || !senha){ alert("Preencha todos os campos!"); return; } alert("Login realizado!"); document.getElementById("loginSecao").style.display="none"; document.getElementById("pagamentoSecao").style.display="block"; }
 
 // Pagamento simulado
-function pagar(){
-  alert("Pagamento aprovado! Formulário liberado.");
-  document.getElementById("pagamentoSecao").style.display="none";
-  document.getElementById("diagnosticoSecao").style.display="block";
-}
+function pagar(){ alert("Pagamento aprovado! Formulário liberado."); document.getElementById("pagamentoSecao").style.display="none"; document.getElementById("diagnosticoSecao").style.display="block"; }
 
 // Gerar diagnóstico
 function gerarDiagnostico(){
@@ -216,14 +185,10 @@ function gerarDiagnostico(){
 
   const ctx = document.getElementById("grafico").getContext("2d");
   new Chart(ctx,{
-    type:'bar',
+    type:'pie',
     data:{
       labels:["Energia (kWh)","Água (L)","Resíduos (kg)"],
-      datasets:[{
-        label:"Consumo",
-        data:[energia,agua,residuos],
-        backgroundColor:["#22c55e","#3b82f6","#f59e0b"]
-      }]
+      datasets:[{ data:[energia,agua,residuos], backgroundColor:["#22c55e","#3b82f6","#f59e0b"] }]
     },
     options:{ responsive:true, maintainAspectRatio:false }
   });
