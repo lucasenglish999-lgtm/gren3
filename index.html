@@ -4,38 +4,36 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Auditoria Verde Internacional</title>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
 body {
   font-family: 'Segoe UI', sans-serif;
   margin:0;
   padding:0;
-  background: #f5f5f5;
-  color: #111;
+  background:#0f172a;
+  color:white;
 }
 .container {
-  max-width: 1200px;
-  margin: auto;
-  padding: 20px;
+  max-width: 1000px;
+  margin:auto;
+  padding:20px;
 }
 section {
-  background: #fff;
-  border-radius: 12px;
-  padding: 20px;
-  margin-bottom: 20px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  background:#1e293b;
+  border-radius:12px;
+  padding:20px;
+  margin-bottom:20px;
 }
 input {
   padding:10px;
   margin:5px;
   border-radius:8px;
-  border:1px solid #ccc;
+  border:none;
   width:calc(50% - 12px);
   min-width:200px;
 }
 button {
   background:#22c55e;
-  color:#fff;
+  color:black;
   border:none;
   border-radius:12px;
   padding:10px 20px;
@@ -44,8 +42,7 @@ button {
   font-weight:bold;
 }
 h2,h3 {
-  margin-bottom: 15px;
-  font-weight:500;
+  margin-bottom:15px;
 }
 .flex-row {
   display:flex;
@@ -64,7 +61,6 @@ h2,h3 {
 @media(max-width:800px){
   .flex-row { flex-direction: column; align-items:center; }
   input { width:80%; }
-  #grafico { max-width:100% !important; }
 }
 </style>
 </head>
@@ -111,15 +107,10 @@ h2,h3 {
     <button onclick="gerarDiagnostico()" id="btnGerar">Gerar Diagnóstico</button>
   </section>
 
-  <!-- Dashboard -->
+  <!-- Resultados e Dicas -->
   <section id="dashboardSecao" style="display:none;">
-    <h2 id="tituloDashboard">Dashboard</h2>
+    <h2 id="tituloDashboard">Resultados</h2>
     <div class="flex-row">
-
-      <!-- Gráfico Pizza -->
-      <canvas id="grafico" style="width:250px; height:250px;"></canvas>
-
-      <!-- Resultados e Dicas -->
       <div>
         <h3 id="tituloDicas">Dicas de Conscientização</h3>
         <ul id="listaDicas"></ul>
@@ -131,7 +122,6 @@ h2,h3 {
           <iframe src="https://www.youtube.com/embed/OdPVV0e2vM8" title="Reciclagem e sustentabilidade" allowfullscreen></iframe>
         </div>
       </div>
-
     </div>
   </section>
 
@@ -140,8 +130,8 @@ h2,h3 {
 <script>
 // Textos para internacionalização
 const textos = {
-  pt:{ login:"Login / Cadastro", email:"Seu e-mail", senha:"Senha", cadastrar:"Cadastrar", entrar:"Entrar", pagar:"Pagar R$0,01", diagnostico:"Formulário de Diagnóstico", dicas:"Dicas de Conscientização", dashboard:"Dashboard" },
-  en:{ login:"Login / Sign Up", email:"Your email", senha:"Password", cadastrar:"Sign Up", entrar:"Login", pagar:"Pay $0.01", diagnostico:"Diagnostic Form", dicas:"Awareness Tips", dashboard:"Dashboard" }
+  pt:{ login:"Login / Cadastro", email:"Seu e-mail", senha:"Senha", cadastrar:"Cadastrar", entrar:"Entrar", pagar:"Pagar R$0,01", diagnostico:"Formulário de Diagnóstico", dicas:"Dicas de Conscientização", dashboard:"Resultados" },
+  en:{ login:"Login / Sign Up", email:"Your email", senha:"Password", cadastrar:"Sign Up", entrar:"Login", pagar:"Pay $0.01", diagnostico:"Diagnostic Form", dicas:"Awareness Tips", dashboard:"Results" }
 };
 
 // Dicas de conscientização
@@ -166,13 +156,29 @@ function mudarIdioma(){
 }
 
 // Login simulado
-function cadastrar(){ const email = document.getElementById("email").value; const senha = document.getElementById("senha").value; if(!email || !senha){ alert("Preencha todos os campos!"); return; } alert("Cadastro feito! Confirme seu e-mail (simulado)."); }
-function login(){ const email = document.getElementById("email").value; const senha = document.getElementById("senha").value; if(!email || !senha){ alert("Preencha todos os campos!"); return; } alert("Login realizado!"); document.getElementById("loginSecao").style.display="none"; document.getElementById("pagamentoSecao").style.display="block"; }
+function cadastrar(){ 
+  const email = document.getElementById("email").value; 
+  const senha = document.getElementById("senha").value; 
+  if(!email || !senha){ alert("Preencha todos os campos!"); return; } 
+  alert("Cadastro feito! Confirme seu e-mail (simulado)."); 
+}
+function login(){ 
+  const email = document.getElementById("email").value; 
+  const senha = document.getElementById("senha").value; 
+  if(!email || !senha){ alert("Preencha todos os campos!"); return; } 
+  alert("Login realizado!"); 
+  document.getElementById("loginSecao").style.display="none"; 
+  document.getElementById("pagamentoSecao").style.display="block"; 
+}
 
 // Pagamento simulado
-function pagar(){ alert("Pagamento aprovado! Formulário liberado."); document.getElementById("pagamentoSecao").style.display="none"; document.getElementById("diagnosticoSecao").style.display="block"; }
+function pagar(){ 
+  alert("Pagamento aprovado! Formulário liberado."); 
+  document.getElementById("pagamentoSecao").style.display="none"; 
+  document.getElementById("diagnosticoSecao").style.display="block"; 
+}
 
-// Gerar diagnóstico
+// Mostrar dashboard após diagnóstico
 function gerarDiagnostico(){
   const empresa = document.getElementById("empresa").value;
   const energia = parseFloat(document.getElementById("energia").value);
@@ -182,16 +188,6 @@ function gerarDiagnostico(){
 
   document.getElementById("diagnosticoSecao").style.display="none";
   document.getElementById("dashboardSecao").style.display="block";
-
-  const ctx = document.getElementById("grafico").getContext("2d");
-  new Chart(ctx,{
-    type:'pie',
-    data:{
-      labels:["Energia (kWh)","Água (L)","Resíduos (kg)"],
-      datasets:[{ data:[energia,agua,residuos], backgroundColor:["#22c55e","#3b82f6","#f59e0b"] }]
-    },
-    options:{ responsive:true, maintainAspectRatio:false }
-  });
 
   mudarIdioma();
 }
